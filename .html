@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Test Page – HubSpot Tracking</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .bot-container {
+      margin-top: 20px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      height: 600px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Dummy Webpage – Bot + HubSpot Tracking</h2>
+    <p>Used for iframe & performance testing</p>
+  </header>
+
+  <div class="container">
+    <h3>Embedded Bot</h3>
+    <p>This page is used to validate HubSpot tracking and iframe behavior.</p>
+
+    <div class="bot-container">
+      <!-- 🔽 Replace this iframe src with your bot URL if needed -->
+      <iframe
+        src="https://YOUR_BOT_URL_HERE"
+        title="Bot Iframe"
+        loading="lazy"
+        allow="camera; microphone; autoplay"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Start of HubSpot Embed Code -->
+  <script
+    type="text/javascript"
+    id="hs-script-loader"
+    async
+    defer
+    src="//js-na2.hs-scripts.com/244588375.js">
+  </script>
+  <!-- End of HubSpot Embed Code -->
+
+</body>
+</html>
