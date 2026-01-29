@@ -3,65 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bot Test Page – HubSpot Tracking</title>
+  <title>Snapsight – Bot + HubSpot Tracking</title>
 
   <style>
+    :root {
+      --snapsight-green: #22c55e;
+      --snapsight-dark: #0b1220;
+      --snapsight-border: #1f2937;
+      --snapsight-text: #e5e7eb;
+      --snapsight-muted: #9ca3af;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--snapsight-dark);
+      color: var(--snapsight-text);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Subtle background watermark */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://i.ibb.co/ch0Ts86M/download.jpg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 420px;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
     }
 
     header {
-      background: #0f172a;
-      color: #fff;
-      padding: 16px;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      background: linear-gradient(
+        90deg,
+        rgba(34,197,94,0.2),
+        rgba(34,197,94,0.05)
+      );
+      border-bottom: 1px solid var(--snapsight-border);
+      position: relative;
+      z-index: 1;
     }
 
-    .container {
-      padding: 20px;
+    header img {
+      height: 36px;
     }
 
-    .bot-container {
-      margin-top: 20px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      background: #fff;
-      height: 600px;
-      overflow: hidden;
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
     }
 
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--snapsight-muted);
+    }
+
+    main {
+      padding: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info {
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--snapsight-muted);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--snapsight-muted);
+      z-index: 1;
     }
   </style>
 </head>
 
 <body>
+
   <header>
-    <h2>Dummy Webpage – Bot + HubSpot Tracking</h2>
-    <p>Used for iframe & performance testing</p>
+    <!-- Visible Snapsight logo -->
+    <img
+      src="https://i.ibb.co/xdjHHjn/download.png"
+      alt="Snapsight Logo"
+    />
+
+    <div>
+      <h1>Dummy Webpage – HubSpot Bot Test</h1>
+      <p>Bot performance testing</p>
+    </div>
   </header>
 
-  <div class="container">
-    <h3>Embedded Bot</h3>
-    <p>This page is used to validate HubSpot tracking and iframe behavior.</p>
-
-    <div class="bot-container">
-      <!-- 🔽 Replace this iframe src with your bot URL if needed -->
-      <iframe
-        src="https://YOUR_BOT_URL_HERE"
-        title="Bot Iframe"
-        loading="lazy"
-        allow="camera; microphone; autoplay"
-      ></iframe>
+  <main>
+    <div class="info">
+      <br /><br />
+     Hi team,The Snapsight bot is deployed as a floating widget and will appear
+    in the bottom-right corner please check accordingly Team.
     </div>
-  </div>
+  </main>
 
-  <!-- Start of HubSpot Embed Code -->
+  <footer>
+    © Snapsight · Test Environment
+  </footer>
+
+  <!-- HubSpot Tracking Code -->
   <script
     type="text/javascript"
     id="hs-script-loader"
@@ -69,7 +129,6 @@
     defer
     src="//js-na2.hs-scripts.com/244588375.js">
   </script>
-  <!-- End of HubSpot Embed Code -->
 
 </body>
 </html>
